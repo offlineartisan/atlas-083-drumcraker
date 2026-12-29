@@ -2,13 +2,13 @@
 
 **Strike layers** · Trigger drum layers by key and velocity.
 
-![Atlas 083 Strike layers CLAP editor with Velocity, Pitch, Humanize and Decay controls](docs/screenshot.png)
+![Atlas 083 Strike layers Playroom CLAP editor with Velocity, Pitch, Humanize and Decay controls](docs/screenshot.png)
 
 [More in Drums and beats](https://github.com/offlineartisan/gedk-atlas#drums-and-beats) · [Browse all 150 plugins](https://github.com/offlineartisan/gedk-atlas)
 
 ## Background
 
-Built from [Wamphyre/DrumCraker](https://github.com/Wamphyre/DrumCraker) (MIT) as a real-time stereo CLAP plugin (Sampler / MIDI / Utility) with an embedded software-rendered Arcade Phosphor UI, ported to pure Rust DSP using [GEDK](https://github.com/offlineartisan/gedk).
+Built from [Wamphyre/DrumCraker](https://github.com/Wamphyre/DrumCraker) (MIT) as a real-time stereo CLAP plugin (Sampler / MIDI / Utility) with an embedded software-rendered Playroom UI, ported to pure Rust DSP using [GEDK](https://github.com/offlineartisan/gedk).
 
 Upstream project description — Low-latency DrumGizmo-compatible drum sampler (incl. FreeBSD)
 
@@ -19,16 +19,20 @@ Prebuilt CLAP binaries are published on the [Releases](https://github.com/offlin
 - **Linux (`x86_64`)**: `atlas-083-drumcraker-linux-x86_64.clap.tar.gz` — extract `atlas-083-drumcraker.clap` to `~/.clap/`
 - **macOS (`arm64`)**: `atlas-083-drumcraker-macos-arm64.clap.tar.gz` — extract `atlas-083-drumcraker.clap` bundle to `~/Library/Audio/Plug-Ins/CLAP/`
 
+## Editor
+
+The **Playroom** panel uses GEDK’s native controls. Drag vertically to adjust a macro, hold Shift for finer changes, scroll to step, or right-click to restore its default.
+
 ## Build from Source
 
-Requires Rust (edition 2024) and [GEDK](https://github.com/offlineartisan/gedk):
+Use Rust 1.95+ and the [Atlas build kit](https://github.com/offlineartisan/gedk-atlas/tree/6544bfecb5038a3be0ee7e4e5ea670ba800785c5/build-kit) for the matching GEDK controls, DSP and fonts. From this checkout, run
 
 ```bash
-ATLAS_DEVICE_ID=83 cargo build --release --no-default-features --features clap
+git clone --depth 1 https://github.com/offlineartisan/gedk-atlas.git ../gedk-atlas
+bash ../gedk-atlas/build-kit/build.sh .
 ```
 
-On Linux, copy `target/release/libatlas_083_drumcraker.so` to `atlas-083-drumcraker.clap`.
-On macOS, package `target/release/libatlas_083_drumcraker.dylib` into `atlas-083-drumcraker.clap/Contents/MacOS/atlas-083-drumcraker`.
+The native CLAP file or Apple Silicon bundle is written to `dist/`. Mac builds are ad hoc signed.
 
 ## Built With
 
