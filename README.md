@@ -1,10 +1,16 @@
 # atlas-083-drumcraker
 
-Low-latency DrumGizmo-compatible drum sampler (incl. FreeBSD)
+**Strike layers** · Trigger drum layers by key and velocity.
+
+![Atlas 083 Strike layers CLAP editor with Velocity, Pitch, Humanize and Decay controls](docs/screenshot.png)
+
+[More in Drums and beats](https://github.com/offlineartisan/gedk-atlas#drums-and-beats) · [Browse all 150 plugins](https://github.com/offlineartisan/gedk-atlas)
 
 ## Background
 
 Built from [Wamphyre/DrumCraker](https://github.com/Wamphyre/DrumCraker) (MIT) as a real-time stereo CLAP plugin (Sampler / MIDI / Utility) with an embedded software-rendered Arcade Phosphor UI, ported to pure Rust DSP using [GEDK](https://github.com/offlineartisan/gedk).
+
+Upstream project description — Low-latency DrumGizmo-compatible drum sampler (incl. FreeBSD)
 
 ## Download (Linux & macOS CLAP)
 
